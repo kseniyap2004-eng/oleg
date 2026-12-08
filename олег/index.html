@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Спасение на орбите</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <!-- HUD (телеметрия) -->
+    <div id="hud" class="panel hidden">
+      <div class="hud-head">
+        <span id="hud-scenario" class="hud-scenario">Сценарий</span>
+        <span id="hud-target" class="hud-target">Цель: —</span>
+      </div>
+      <div class="hud-grid">
+        <div><span class="k">Высота</span><span id="t-h" class="v">—</span></div>
+        <div><span class="k">Скорость</span><span id="t-v" class="v">—</span></div>
+        <div><span class="k">Апогей</span><span id="t-ra" class="v">—</span></div>
+        <div><span class="k">Перигей</span><span id="t-rp" class="v">—</span></div>
+        <div><span class="k">Топливо</span><span id="t-fuel" class="v">—</span></div>
+        <div><span class="k">ΣΔV</span><span id="t-dv" class="v">—</span></div>
+      </div>
+      <div id="t-status" class="status">Готов к работе</div>
+    </div>
+
+    <!-- Панель управления -->
+    <div id="controls" class="panel hidden">
+      <div class="row">
+        <label for="dv" class="lbl">ΔV импульса</label>
+        <input id="dv" type="range" min="0.01" max="0.25" step="0.005" value="0.06" />
+        <span id="dv-val" class="val">0.060</span>
+      </div>
+      <div class="row btns">
+        <button id="btn-pro" class="btn primary">Про-импульс</button>
+        <button id="btn-retro" class="btn primary">Ретро-импульс</button>
+      </div>
+      <div class="row btns">
+        <button id="btn-pause" class="btn">Пауза</button>
+        <button id="btn-time" class="btn">×1</button>
+        <button id="btn-menu" class="btn">Меню</button>
+      </div>
+    </div>
+
+    <div id="hint" class="hint">Мышь/палец — вращение · колесо/pinch — зум</div>
+
+    <!-- Главное меню -->
+    <div id="menu" class="overlay">
+      <div class="card">
+        <h1 class="title">СПАСЕНИЕ НА ОРБИТЕ</h1>
+        <p class="subtitle">Учебный 3D-симулятор орбитальных манёвров</p>
+        
+        <div class="scenario-list" id="scenario-list"></div>
+
+        <div class="menu-actions">
+          <button id="btn-instruction" class="btn">Инструкция</button>
+          <button id="btn-start" class="btn primary big">Начать миссию</button>
+        </div>
+        <p class="disclaimer">Учебная масштабированная модель. Не является реальным расчётом полёта.</p>
+      </div>
+    </div>
+
+    <!-- Инструкция -->
+    <div id="instruction" class="overlay hidden">
+      <div class="card">
+        <h2 class="title small">ИНСТРУКЦИЯ</h2>
+        <ul class="instr">
+          <li><b>Цель:</b> перевести аппарат на целевую (зелёную) орбиту.</li>
+          <li><b>Импульсы:</b> «Про-импульс» разгоняет (поднимает орбиту), «Ретро-импульс» тормозит (опускает).</li>
+          <li><b>ΔV:</b> задайте слайдером. Чем больше импульс, тем сильнее меняется орбита и больше расход топлива.</li>
+          <li><b>Телеметрия:</b> следите за перигеем (низшая точка). Если он ниже атмосферы — аппарат погибнет.</li>
+          <li><b>Время:</b> «Пауза» и «×1/×2/×4/×8» управляют скоростью симуляции.</li>
+          <li><b>Камера:</b> ПК — мышь + колесо; телефон — один палец (вращение) и pinch (зум).</li>
+        </ul>
+        <div class="menu-actions">
+          <button id="btn-instr-back" class="btn primary">Понятно</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Результаты -->
+    <div id="result" class="overlay hidden">
+      <div class="card">
+        <h2 id="result-title" class="title small">РЕЗУЛЬТАТ</h2>
+        <p id="result-sub" class="subtitle"></p>
+        <div class="result-grid">
+          <div><span class="k">Очки</span><span id="r-score" class="v">0</span></div>
+          <div><span class="k">Точность</span><span id="r-acc" class="v">—</span></div>
+          <div><span class="k">Топливо</span><span id="r-fuel" class="v">—</span></div>
+          <div><span class="k">ΣΔV</span><span id="r-dv" class="v">—</span></div>
+        </div>
+        <div class="menu-actions">
+          <button id="btn-again" class="btn primary big">Заново</button>
+          <button id="btn-to-menu" class="btn">В меню</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Классическая версия Three.js и OrbitControls (работает без сервера) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  
+  <!-- Логика игры -->
+  <script src="script.js"></script>
+</body>
+</html>
